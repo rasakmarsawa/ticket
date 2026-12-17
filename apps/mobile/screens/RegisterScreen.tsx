@@ -3,7 +3,7 @@ import { useState } from "react";
 import { ActivityIndicator, Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { api } from "../lib/api";
-import { tokens } from "@shared/index";
+import { tokens } from "../../../packages/shared/src/index";
 
 export default function RegisterScreen() {
   const navigation = useNavigation();

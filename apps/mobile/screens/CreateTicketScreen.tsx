@@ -4,7 +4,7 @@ import { Alert, Button, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, 
 import { useNavigation } from "@react-navigation/native";
 import * as DocumentPicker from "expo-document-picker";
 import { api } from "../lib/api";
-import { tokens } from "@shared/index";
+import { tokens } from "../../../packages/shared/src/index";
 
 export default function CreateTicketScreen() {
   const navigation = useNavigation();

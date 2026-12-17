@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { NavigationContainer } from "@react-navigation/native";
 import { createStackNavigator } from "@react-navigation/stack";
 import { api } from "./lib/api";
-import { tokens } from "@shared/index";
+import { tokens } from "../../packages/shared/src/index";
 import LoginScreen from "./screens/LoginScreen";
 import RegisterScreen from "./screens/RegisterScreen";
 import TicketsScreen from "./screens/TicketsScreen";

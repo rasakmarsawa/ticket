@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import { Alert, Button, KeyboardAvoidingView, Linking, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { useNavigation, useRoute, useFocusEffect } from "@react-navigation/native";
 import { api } from "../lib/api";
-import { tokens } from "@shared/index";
+import { tokens } from "../../../packages/shared/src/index";
 
 type Ticket = {
   id: number;

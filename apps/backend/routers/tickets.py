@@ -110,5 +110,13 @@ def _get_ticket(ticket_id: int):
         "SELECT t.*, f.filename AS attachment_filename, f.url AS attachment_url FROM tickets t LEFT JOIN files f ON t.attachment_file_id = f.id WHERE t.id = ?",
         (ticket_id,),
     ).fetchone()
+    msg_rows = conn.execute(
+        "SELECT id, ticket_id, user_id, content, created_at FROM messages WHERE ticket_id = ? ORDER BY created_at ASC",
+        (ticket_id,),
+    ).fetchall()
     conn.close()
-    return dict(row) if row else None
+    if not row:
+        return None
+    data = dict(row)
+    data["messages"] = [dict(m) for m in msg_rows]
+    return data

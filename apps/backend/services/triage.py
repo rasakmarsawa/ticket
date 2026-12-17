@@ -49,4 +49,5 @@ def triage_ticket(description: str, llm_adapter: Any = None) -> dict:
                 return result
         except Exception:
             pass
+        return DEFAULT_TRIAGE
     return _fallback_triage(description)

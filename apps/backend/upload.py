@@ -22,7 +22,7 @@ def validate_file(filename: str, content_type: str, size: int) -> None:
 
 def save_upload(file_obj, uploaded_by: int) -> dict:
     ensure_upload_dir()
-    filename = file_obj.filename
+    filename = os.path.basename(file_obj.filename or "upload")
     validate_file(filename, file_obj.content_type or "", file_obj.size or 0)
     timestamp = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")
     safe_name = f"{timestamp}_{filename}"

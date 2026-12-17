@@ -2,10 +2,10 @@ import * as React from "react";
 import { tokens } from "../tokens";
 
 export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
-  children: React.ReactNode;
+  children?: React.ReactNode;
 }
 
-export const Card: React.FC<CardProps> = ({ children, ...props }) => {
+export const Card = ({ children, ...props }: CardProps): React.JSX.Element => {
   const style: React.CSSProperties = {
     backgroundColor: tokens.colors.surface,
     borderRadius: tokens.radius.lg,

@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from pydantic import BaseModel, Field
 
 
@@ -50,6 +52,7 @@ class TicketOut(BaseModel):
     attachment_url: str | None = None
     user_id: int
     created_at: str
+    messages: list[MessageOut] = []
 
     model_config = {"from_attributes": True}
 

@@ -3,10 +3,10 @@ import { tokens } from "../tokens";
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: "primary" | "secondary";
-  children: React.ReactNode;
+  children?: React.ReactNode;
 }
 
-export const Button: React.FC<ButtonProps> = ({ variant = "primary", children, ...props }) => {
+export const Button = ({ variant = "primary", children, ...props }: ButtonProps): React.JSX.Element => {
   const isPrimary = variant === "primary";
   const style: React.CSSProperties = {
     display: "inline-flex",

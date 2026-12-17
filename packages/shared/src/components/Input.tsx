@@ -5,7 +5,7 @@ export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> 
   label?: string;
 }
 
-export const Input: React.FC<InputProps> = ({ label, ...props }) => {
+export const Input = ({ label, ...props }: InputProps): React.JSX.Element => {
   const style: React.CSSProperties = {
     width: "100%",
     padding: `${tokens.spacing.sm} ${tokens.spacing.md}`,
@@ -17,7 +17,11 @@ export const Input: React.FC<InputProps> = ({ label, ...props }) => {
   };
   return (
     <div style={{ marginBottom: tokens.spacing.md }}>
-      {label && <div style={{ fontSize: tokens.typography.fontSize.sm, marginBottom: tokens.spacing.xs, color: tokens.colors.text }}>{label}</div>}
+      {label && (
+        <div style={{ fontSize: tokens.typography.fontSize.sm, marginBottom: tokens.spacing.xs, color: tokens.colors.text }}>
+          {label}
+        </div>
+      )}
       <input style={style} {...props} />
     </div>
   );
